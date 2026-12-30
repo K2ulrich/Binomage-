@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CadetLink - Tirage Parrains &amp; Cadets</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 CadetLink</h1>
+            <p>Tirage aléatoire parrains (2e année) / cadets (1re année)</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Zone Parrains -->
+            <div class="card participants-card">
+                <div class="card-header">
+                    <h2>👨‍🎓 Parrains (2e année)</h2>
+                    <span class="count" id="parrainsCount" aria-label="Nombre de parrains">0</span>
+                </div>
+                <form class="add-form" id="parrainForm" autocomplete="off">
+                    <input type="text" id="parrainNom" placeholder="Nom" aria-label="Nom du parrain" maxlength="60" class="input-sm">
+                    <input type="text" id="parrainPrenom" placeholder="Prénom" aria-label="Prénom du parrain" maxlength="60" class="input-sm">
+                    <input type="file" id="parrainPhoto" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="Photo du parrain (facultative)" class="file-input">
+                    <button type="submit" id="ajouterParrain" class="btn-secondary">➕ Ajouter</button>
+                </form>
+                <div class="participants-list" id="parrainsList"></div>
+            </div>
+
+            <!-- Zone Cadets -->
+            <div class="card participants-card">
+                <div class="card-header">
+                    <h2>🧑‍🎓 Cadets (1re année)</h2>
+                    <span class="count" id="cadetsCount" aria-label="Nombre de cadets">0</span>
+                </div>
+                <form class="add-form" id="cadetForm" autocomplete="off">
+                    <input type="text" id="cadetNom" placeholder="Nom" aria-label="Nom du cadet" maxlength="60" class="input-sm">
+                    <input type="text" id="cadetPrenom" placeholder="Prénom" aria-label="Prénom du cadet" maxlength="60" class="input-sm">
+                    <input type="file" id="cadetPhoto" accept="image/png,image/jpeg,image/gif,image/webp" aria-label="Photo du cadet (facultative)" class="file-input">
+                    <button type="submit" id="ajouterCadet" class="btn-secondary">➕ Ajouter</button>
+                </form>
+                <div class="participants-list" id="cadetsList"></div>
+            </div>
+        </div>
+
+        <!-- Zone contrôle tirage -->
+        <div class="controls">
+            <button type="button" id="chargerDemo" class="btn-demo">📋 Charger données démos</button>
+            <button type="button" id="genererTirage" class="btn-primary">🎲 Générer le binômage</button>
+            <button type="button" id="resetTirage" class="btn-danger">🔄 Réinitialiser</button>
+        </div>
+
+        <!-- Options du tirage -->
+        <div class="controls-options">
+            <label class="option-field" for="strategie">
+                <span>Effectifs inégaux</span>
+                <select id="strategie">
+                    <option value="unique" selected>Sans répétition (les restants sont signalés)</option>
+                    <option value="equilibre">Tout le monde participe (associations multiples)</option>
+                </select>
+            </label>
+            <label class="option-field" for="demoScenario">
+                <span>Jeu de démonstration</span>
+                <select id="demoScenario">
+                    <option value="random" selected>Aléatoire</option>
+                </select>
+            </label>
+            <button type="button" id="toggleSon" class="btn-sound" aria-pressed="true">🔊 Son activé</button>
+        </div>
+
+        <!-- Messages d'état (remplace les alert()) -->
+        <div class="status-message" id="statusMessage" role="status" aria-live="polite" hidden></div>
+
+        <!-- Zone animation et suspense -->
+        <div class="suspense-area" id="suspenseArea" data-stage="1" hidden>
+            <div class="suspense-container">
+                <div class="suspense-parrain" id="suspenseParrain">
+                    <div class="suspense-photo">❓</div>
+                    <div class="suspense-name">???</div>
+                </div>
+                <div class="vs">VS</div>
+                <div class="suspense-cadet" id="suspenseCadet">
+                    <div class="suspense-photo">❓</div>
+                    <div class="suspense-name">???</div>
+                </div>
+            </div>
+            <div class="suspense-text" id="suspenseText">🎲 Tirage en cours... 🎲</div>
+            <div class="suspense-progress" aria-hidden="true">
+                <div class="suspense-progress-bar" id="suspenseProgressBar"></div>
+            </div>
+        </div>
+
+        <!-- Binôme courant -->
+        <div class="current-binome" id="currentBinome" aria-live="polite"></div>
+
+        <!-- Liste des binômes révélés -->
+        <div class="card binomes-card">
+            <div class="card-header">
+                <h2>📋 Binômes générés</h2>
+                <span class="count" id="progressCount" aria-label="Binômes révélés sur total">0 / 0</span>
+                <button type="button" id="binomeSuivant" class="btn-next" disabled>⏩ Binôme suivant</button>
+            </div>
+            <p class="plan-summary" id="planSummary" hidden></p>
+            <div class="binomes-list" id="binomesList">
+                <p class="empty-message">Aucun binôme généré pour le moment.</p>
+            </div>
+            <div class="unassigned-box" id="unassignedBox" hidden></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
